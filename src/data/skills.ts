@@ -54,6 +54,14 @@ export const skillsData: Skill[] = [
   },
   // Backend
   {
+    name: "Express.js",
+    category: "Backend",
+    level: "Intermediate",
+    levelSegments: 2,
+    brandColor: "#FFFFFF",
+    iconName: "SiExpress",
+  },
+  {
     name: "MongoDB",
     category: "Backend",
     level: "Beginner",

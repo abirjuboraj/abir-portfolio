@@ -32,15 +32,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://abir-portfolio.vercel.app"),
   title: {
-    default: "Md. Abir Hossen | Junior Full Stack Developer",
+    default: "Md. Abir Hossen | MERN Stack Developer",
     template: "%s | Md. Abir Hossen",
   },
   description:
-    "Md. Abir Hossen, Junior Full Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
+    "Md. Abir Hossen, MERN Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
   keywords: [
     "Md. Abir Hossen",
-    "Junior Full Stack Developer",
-    "Full Stack Developer",
+    "MERN Stack Developer",
+    "Express.js",
     "Next.js",
     "React",
     "TypeScript",
@@ -57,24 +57,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://abir-portfolio.vercel.app",
-    title: "Md. Abir Hossen | Junior Full Stack Developer",
+    title: "Md. Abir Hossen | MERN Stack Developer",
     description:
-      "Md. Abir Hossen, Junior Full Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
+      "Md. Abir Hossen, MERN Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
     siteName: "Md. Abir Hossen Portfolio",
     images: [
       {
         url: "/photo.jpg",
         width: 1200,
         height: 630,
-        alt: "Md. Abir Hossen - Junior Full Stack Developer",
+        alt: "Md. Abir Hossen - MERN Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Md. Abir Hossen | Junior Full Stack Developer",
+    title: "Md. Abir Hossen | MERN Stack Developer",
     description:
-      "Md. Abir Hossen, Junior Full Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
+      "Md. Abir Hossen, MERN Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
     images: ["/photo.jpg"],
   },
   robots: {

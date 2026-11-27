@@ -9,6 +9,7 @@ import {
   SiTypescript,
   SiTailwindcss,
   SiMongodb,
+  SiExpress,
   SiGit,
   SiGithub,
   SiVercel,
@@ -32,6 +33,8 @@ function getSkillIcon(iconName: string) {
       return SiTailwindcss;
     case "SiMongodb":
       return SiMongodb;
+    case "SiExpress":
+      return SiExpress;
     case "BetterAuth":
       return HiShieldCheck;
     case "SiGit":

@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { HiOutlineArrowTopRightOnSquare } from "react-icons/hi2";
+import Link from "next/link";
+import {
+  HiOutlineArrowRight,
+  HiOutlineArrowTopRightOnSquare,
+} from "react-icons/hi2";
 import { SiGithub } from "react-icons/si";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionHeading from "./SectionHeading";
@@ -10,6 +14,9 @@ import { projectsData, ProjectCategory } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
 type TabFilter = "all" | ProjectCategory;
+
+// The homepage stays curated; the full archive lives on /projects.
+const MAX_HOME_PROJECTS = 4;
 
 const TABS: { id: TabFilter; label: string }[] = [
   { id: "all", label: "All" },
@@ -24,6 +31,8 @@ export default function Projects() {
     if (activeTab === "all") return true;
     return project.category === activeTab;
   });
+
+  const visibleProjects = filteredProjects.slice(0, MAX_HOME_PROJECTS);
 
   return (
     <section id="projects" className="py-20 md:py-28 relative section-dimmer">
@@ -89,7 +98,7 @@ export default function Projects() {
           className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
+            {visibleProjects.map((project, index) => (
               <motion.div
                 key={project.slug}
                 layout
@@ -103,6 +112,23 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* Archive link when the curated list hides projects */}
+        {filteredProjects.length > MAX_HOME_PROJECTS && (
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <p className="text-sm text-muted text-center">
+              Showing {visibleProjects.length} of {filteredProjects.length}{" "}
+              projects
+            </p>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue hover:bg-blue/90 border border-blue/60 transition-all duration-200 shadow-md shadow-blue/20 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue"
+            >
+              <span>View all projects</span>
+              <HiOutlineArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
 
         {/* Interactive GitHub Callout Box */}
         <div className="mt-14 sm:mt-20 max-w-3xl mx-auto rounded-3xl bg-linear-to-b from-raised via-surface to-raised border border-line p-6 sm:p-10 text-center relative overflow-hidden shadow-2xl group">
@@ -133,8 +159,8 @@ export default function Projects() {
             code on GitHub.
           </p>
 
-          {/* Interactive Button */}
-          <div className="flex justify-center">
+          {/* Interactive Buttons */}
+          <div className="flex flex-wrap justify-center gap-3">
             <a
               href={siteConfig.socials.github.url}
               target="_blank"
@@ -145,6 +171,13 @@ export default function Projects() {
               <span>Visit My GitHub</span>
               <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-soft-blue transition-transform duration-200 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
             </a>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 px-7 py-3.5 sm:px-8 sm:py-4 rounded-xl text-sm sm:text-base font-semibold text-white bg-blue hover:bg-blue/90 border border-blue/60 transition-all duration-300 shadow-xl hover:shadow-blue/20 hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue"
+            >
+              <span>Browse all projects</span>
+              <HiOutlineArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </div>

@@ -7,6 +7,7 @@ export interface Project {
   techStack: string[];
   liveUrl: string;
   githubUrl: string;
+  backendUrl?: string;
   challenges: string[];
   futurePlans: string[];
   image: string;
@@ -46,6 +47,40 @@ export const projectsData: Project[] = [
     image: "/projects/studiospace.jpg",
     category: "fullstack",
     isDeveloping: true,
+  },
+  {
+    slug: "fixmate",
+    name: "FixMate",
+    description:
+      "A role-based on-demand repair platform connecting device and home appliance owners with verified local technicians. Customers search services, request repairs, follow job status live and pay securely after completion, while technicians manage listings and their job pipeline, and admins moderate the platform.",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Better Auth",
+      "JWT",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Stripe",
+    ],
+    liveUrl: "https://fixmate-mu.vercel.app",
+    githubUrl: "https://github.com/abirjuboraj/fixmate",
+    backendUrl: "https://github.com/abirjuboraj/fixmate-server",
+    challenges: [
+      "Designing a server-enforced booking status pipeline so customers, technicians and admins each see only the actions valid for their role.",
+      "Securing the Express REST API with Better Auth JWT verification and guarding sign-up so only customer and technician roles can self-register.",
+      "Building server-side search, category and service-mode filters plus sorting on the services page, then adding post-completion Stripe Checkout payments with a copyable transaction ID.",
+    ],
+    futurePlans: [
+      "Add Stripe webhooks to automate payment verification and digital receipts.",
+      "Introduce real-time in-app chat and live technician arrival tracking.",
+      "Add ratings, reviews and a technician ranking system for better discovery.",
+    ],
+    image: "/projects/fixmate.jpg",
+    category: "fullstack",
   },
   {
     slug: "bazar-dor",
@@ -137,24 +172,4 @@ export const projectsData: Project[] = [
     image: "/projects/bangla-news-24.png",
     category: "frontend",
   },
-  // {
-  //   slug: "devconf-2026",
-  //   name: "DevConf 2026",
-  //   description:
-  //     "A clean landing page for a three-day developer conference in San Francisco. It shows the speakers across four tracks (AI/ML, Cloud & DevOps, Frontend, Security), three ticket plans (Standard, Pro, Team) and venue details like parking, transit and accessibility. Fully responsive.",
-  //   techStack: ["HTML5", "CSS3"],
-  //   liveUrl: "https://abirjuboraj.github.io/B14-A01/",
-  //   githubUrl: "https://github.com/abirjuboraj/B14-A01",
-  //   challenges: [
-  //     "Building a fully responsive layout with plain CSS only.",
-  //     "Structuring many sections (speakers, tickets, venue) so the page stays easy to scan.",
-  //   ],
-  //   futurePlans: [
-  //     "Add a working registration form and ticket selection with JavaScript.",
-  //     "Add animations and a countdown timer.",
-  //     "Rebuild it with React or Next.js.",
-  //   ],
-  //   image: "/projects/devconf-2026.png",
-  //   category: "frontend",
-  // },
 ];

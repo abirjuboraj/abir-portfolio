@@ -4,6 +4,21 @@ import { projectsData } from "@/data/projects";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://abir-portfolio.vercel.app";
 
+  const archiveUrls: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/projects`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...["fullstack", "frontend"].map((category) => ({
+      url: `${baseUrl}/projects/category/${category}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
   const projectUrls: MetadataRoute.Sitemap = projectsData.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(),
@@ -18,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
     },
+    ...archiveUrls,
     ...projectUrls,
   ];
 }

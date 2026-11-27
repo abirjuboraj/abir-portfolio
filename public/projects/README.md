@@ -4,3 +4,4 @@ Place project screenshot images here:
 - fitlog.png
 - bangla-news-24.png
 - devconf-2026.png
+- fixmate.jpg

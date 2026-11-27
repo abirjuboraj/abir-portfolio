@@ -205,12 +205,12 @@ function MainNarrativeCard() {
             <h3 className="font-sora text-sm sm:text-base font-bold text-white tracking-tight">
               Md. Abir Hossen
             </h3>
-            <p className="text-[11px] sm:text-xs text-muted">Engineering Mindset • Full Stack Craft</p>
+            <p className="text-[11px] sm:text-xs text-muted">Engineering Mindset • MERN Stack Craft</p>
           </div>
         </div>
 
         <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs text-soft-blue">
-          <span>Junior Full Stack Developer</span>
+          <span>MERN Stack Developer</span>
         </div>
       </div>
 

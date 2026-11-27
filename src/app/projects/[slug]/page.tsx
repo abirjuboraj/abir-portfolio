@@ -74,13 +74,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <div className="pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="max-w-[1120px] mx-auto px-6">
         {/* Back Link */}
-        <div className="mb-8">
+        <div className="mb-8 flex items-center justify-between gap-4 flex-wrap">
           <Link
             href="/#projects"
             className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue rounded-lg py-1 px-2 -ml-2 group"
           >
             <HiOutlineArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" />
             <span>Back to projects</span>
+          </Link>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-soft-blue hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue rounded-lg py-1"
+          >
+            <span>Browse all projects</span>
+            <HiOutlineChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -140,6 +147,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 <span>GitHub</span>
                 <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
               </a>
+
+              {/* Optional second repository (e.g. a separate backend API) */}
+              {project.backendUrl && (
+                <a
+                  href={project.backendUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium text-text hover:text-white bg-surface hover:bg-raised border border-line transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue"
+                >
+                  <SiGithub className="w-4 h-4" />
+                  <span>Backend Repo</span>
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 

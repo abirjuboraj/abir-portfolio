@@ -16,18 +16,18 @@ export const siteConfig = {
   name: "Md. Abir Hossen",
   shortName: "Abir Hossen",
   initials: "AH",
-  role: "Junior Full Stack Developer",
+  role: "MERN Stack Developer",
   url: "https://abir-portfolio.vercel.app",
   metaDescription:
-    "Md. Abir Hossen, Junior Full Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
+    "Md. Abir Hossen, MERN Stack Developer building websites and web apps powered by AI. Open to full-time and remote roles.",
   headline: "Hi, I'm Abir Hossen",
   typingTitles: [
-    "Junior Full Stack Developer",
+    "MERN Stack Developer",
     "Next.js & TypeScript",
     "Building with AI",
   ],
   heroIntro:
-    "A Junior Full Stack Developer building websites and web apps powered by AI. Turning ideas into working products with Next.js, TypeScript and Tailwind CSS.",
+    "A MERN Stack Developer building websites and web apps powered by AI. Turning ideas into working products with Next.js, TypeScript and Tailwind CSS.",
   badgeText: "Open to full-time & remote roles",
   socials: {
     github: {
